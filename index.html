@@ -1,0 +1,46 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mini presse à injection – Mehdi MOKKEDES</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14232b;--bg:#dfe6e8;--green:#1d7a43;--red:#b72b30}
+*{box-sizing:border-box;margin:0}body{background:radial-gradient(circle at 65% 40%,#f7f9f9,var(--bg) 70%) fixed;color:var(--ink);font:17px/1.55 Barlow,Arial,sans-serif}
+canvas{position:fixed;inset:0;z-index:0}
+section{height:130vh;position:relative;z-index:2;pointer-events:none}
+.t{position:sticky;top:22vh;margin-left:6vw;width:min(380px,88vw)}
+h1,h2{font:600 clamp(32px,5vw,64px)/1 'Barlow Condensed','Arial Narrow',sans-serif;margin-bottom:18px}
+h2{font-size:clamp(28px,3.4vw,44px)}ul{padding-left:18px}b{color:var(--green)}
+img{display:block;max-width:100%;margin-top:14px;border-radius:4px}
+#pc{position:fixed;right:3vw;top:14vh;width:54vw;z-index:1;opacity:0;transition:opacity .4s}
+#pc .pcb{fill:#14603a}#pc .hole{fill:#e8eeee;stroke:#d8b25a;stroke-width:6}#pc path{fill:none}
+#pc .hv{stroke:#e0b95c;stroke-width:9}#pc .lv{stroke:#8fd6ae;stroke-width:4}#pc .slot{stroke:#fff;stroke-width:5;stroke-dasharray:14 8}
+#pc g{opacity:.4;transition:opacity .3s}#pc g.on{opacity:1}#pc g rect{fill:#232b2e;stroke:#dfe6e8;stroke-width:2}#pc g.on rect{stroke:#ffd23f;stroke-width:6}
+#pc circle:not(.hole){fill:#d8b25a}#pc text{font:600 17px Barlow,Arial;text-anchor:middle;fill:#fff}
+@media(max-width:800px){#pc{width:96vw;right:2vw;top:8vh}}
+#bar{position:fixed;top:0;left:0;height:4px;background:var(--red);z-index:5}
+#el{position:fixed;right:3vw;top:14vh;width:54vw;z-index:1;opacity:0;transition:opacity .4s}
+#el g{opacity:.25;transition:opacity .3s}#el g.on{opacity:1}#el g.on rect{fill:#fff;stroke:var(--red);stroke-width:4}
+#el rect{fill:#eef2f2;stroke:var(--ink);stroke-width:2}#el text{font:600 19px Barlow,Arial;text-anchor:middle;fill:var(--ink)}
+#el path{fill:none;stroke:var(--ink);stroke-width:3;stroke-dasharray:10 5;animation:f 1s linear infinite}@keyframes f{to{stroke-dashoffset:-15}}
+@media(max-width:800px){.t{top:56vh;margin:0 auto;background:#f7f9f9e8;padding:16px;font-size:15px;max-height:42vh;overflow:auto;pointer-events:auto}h1,h2{font-size:28px}#el{width:96vw;right:2vw;top:8vh}.t img{max-height:14vh}}
+
+body{background:var(--bg);color:#fff;transition:background-color .8s;font-size:clamp(19px,min(1.6vw,2.7vh),28px)}
+body{--c:#ffd23f;--bg:#10224a}
+.t{top:14vh;width:min(36vw,620px);max-height:82vh}
+h1,h2{color:var(--c)}h1{font-size:clamp(46px,min(6.4vw,11vh),118px)}h2{font-size:clamp(40px,min(5vw,9vh),90px);border-bottom:6px solid var(--c);padding-bottom:10px}
+b{color:var(--c)}li{margin-bottom:8px}li::marker{color:var(--c)}
+.t img{max-height:30vh!important;border:3px solid var(--c)}
+.t>*{opacity:0;transform:translateX(-50px);transition:opacity .45s,transform .6s cubic-bezier(.2,.9,.3,1.3)}
+section.on .t>*{opacity:1;transform:none}section.on .t>:nth-child(2){transition-delay:.12s}section.on .t>:nth-child(3){transition-delay:.24s}
+#bar{height:8px;background:var(--c)}
+#el path{stroke:#fff}#el g.on rect{stroke:var(--c);stroke-width:7}
+@media(max-width:800px){body{font-size:17px}.t{top:54vh;width:90vw;max-height:44vh;background:#000a;border-radius:10px}h1,h2{font-size:32px}.t img{max-height:14vh!important}}
+@media(prefers-reduced-motion:reduce){.t>*{transform:none;transition:none}}
+main{pointer-events:none}section{height:100vh}.t{top:14vh}ol{padding-left:28px}
+.cover .t{width:88vw;margin:0 auto;text-align:center;top:24vh}.cover h1{margin-bottom:6vh}
+.wide .t{width:88vw;top:9vh}.wide .t img{max-height:65vh!important;margin:auto;width:auto}
+#views{position:fixed;bottom:4vh;right:4vw;z-index:4;display:flex;gap:8px;flex-wrap:wrap}#views[hidden]{display:none}
+#views button{font:600 18px Barlow,Arial;padding:10px 18px;background:#fff;color:#14232b;border:0;border-radius:6px;cursor:pointer}
+@media(min-width:801px){section:nth-child(3) .t img{position:fixed;right:14vw;top:8vh;height:84vh;width:auto;max-width:none;max-height:none!important;margin:0}}
+</style></head><body><div id="bar"></div><main id="m"></main>
+<div id="views" hidden><button data-v="0,0">Face</button><button data-v="1.57,0">Droite</button><button data-v="3.14,0">Arrière</button><button data-v="0,1.5">Dessus</button><button data-v=".7,.4">Iso</button></div>
+<script src="three.min.js"></script><script src="pcbtex.js"></script><script src="pcb.js"></script><script src="app.js"></script></body></html>
